@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>tinyriopardo — Rio Pardo em miniatura</title>
+  <meta name="description" content="Rio Pardo, Rio Grande do Sul, em miniatura: relevo, telhados, rios e história, de dia e de noite.">
+  <meta name="theme-color" content="#e8dfd0">
+  <meta property="og:title" content="tinyriopardo — Rio Pardo em miniatura">
+  <meta property="og:description" content="Relevo, telhados, rios e história de Rio Pardo, de dia e de noite.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eschultze.github.io/tinyriopardo/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://eschultze.github.io/tinyriopardo/social.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8dfd0'/%3E%3Cpath d='M12 56V24h12v32zm28 0V24h12v32z' fill='%23dfb566'/%3E%3Cpath d='M24 56V36l8-8 8 8v20z' fill='%23eccb88'/%3E%3Cpath d='M12 24a6 8 0 0 1 12 0zm28 0a6 8 0 0 1 12 0z' fill='%237fabc4'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-CGLkqiTp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CYlAfjZ2.css">
+</head>
+<body>
+  <main id="app">
+    <div id="map" role="application"></div>
+    <canvas id="wind" aria-hidden="true"></canvas>
+    <canvas id="water" aria-hidden="true"></canvas>
+    <canvas id="life" aria-hidden="true"></canvas>
+    <div class="labels" id="labels"></div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="tinyriopardo">
+        <svg class="brand-mark" viewBox="10 14 44 42" aria-hidden="true"><path d="M12 56V24h12v32zm28 0V24h12v32z" fill="#dfb566"/><path d="M24 56V36l8-8 8 8v20z" fill="#eccb88"/><path d="M12 24a6 8 0 0 1 12 0zm28 0a6 8 0 0 1 12 0z" fill="#7fabc4"/><path d="M29 56v-9a3 3 0 0 1 6 0v9z" fill="#7b4a34"/></svg>
+        <span class="brand-word">tiny<b>riopardo</b></span>
+      </a>
+      <div class="search-wrap" id="searchWrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <input id="search" type="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+        <div id="results" class="results" role="listbox" hidden></div>
+      </div>
+      <nav class="actions">
+        <button id="walkBtn" class="btn walk-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h8"/></svg><span></span></button>
+        <button id="mode" class="btn icon-btn" type="button">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+        </button>
+        <button id="share" class="btn icon-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 10.7 7.2-4.2M8.4 13.3l7.2 4.2"/></svg></button>
+        <button id="lang" class="btn lang-btn" type="button">EN</button>
+        <button id="info" class="btn icon-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 10.8v5.4M12 7.6v.1"/></svg></button>
+      </nav>
+    </header>
+
+    <div class="map-controls">
+      <button class="ctl" type="button" data-zoom="in">+</button>
+      <button class="ctl" type="button" data-zoom="out">−</button>
+      <button class="ctl ctl-home" type="button" data-zoom="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 5l8 6.2V19a1 1 0 0 1-1 1h-5v-5h-4v5H5a1 1 0 0 1-1-1z"/></svg></button>
+      <button class="ctl" id="flow" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></button>
+    </div>
+    <div class="scale" aria-hidden="true"><svg class="compass" viewBox="-15 -15 30 30"><g id="needle"><path d="M0-11 3.4 0H-3.4z" fill="#b55b3d"/><path d="M0 11 3.4 0H-3.4z" fill="currentColor" opacity=".35"/></g></svg><div class="scale-bar" id="scaleBar"><span></span></div></div>
+    <div class="hint is-hidden" id="hint"></div>
+    <aside class="minimap" id="minimap"><img id="miniImg" src="./overview-day.webp" alt="" draggable="false"><div class="minimap-view" id="miniView"></div></aside>
+    <section class="walk" id="walk" aria-live="polite" hidden>
+      <button class="modal-close" id="walkClose" type="button">×</button>
+      <h2 id="walkTitle"></h2><p id="walkText"></p>
+      <div class="walk-foot"><a id="walkSrc" target="_blank" rel="noreferrer"></a><span class="walk-count" id="walkCount"></span><button id="walkPrev" type="button"></button><button id="walkNext" class="primary" type="button"></button></div>
+    </section>
+    <footer class="attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a><span class="dot">·</span><a href="https://overturemaps.org" target="_blank" rel="noreferrer">Overture</a><span class="dot">·</span><span>Google · Microsoft · Copernicus · ESA · INPE · Meta/WRI</span></footer>
+    <div class="loader" id="loader"><span class="loader-ring" aria-hidden="true"></span><span id="loaderText">Carregando mapa…</span></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal" id="about" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+        <button class="modal-close" type="button" data-close>×</button>
+        <h1 id="aboutTitle"></h1><p id="aboutBody"></p><p class="about-note" id="aboutNote"></p>
+        <div class="about-actions"><a class="about-link" href="https://www.openstreetmap.org/#map=15/-29.9850/-52.3770" target="_blank" rel="noreferrer" id="aboutOsm"></a><button class="about-link" type="button" data-close id="aboutClose"></button></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
